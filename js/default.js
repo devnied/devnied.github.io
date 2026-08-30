@@ -60,10 +60,11 @@
 	if (filter) {
 		var cards = all(".app-card");
 		var buttons = all(".app-filter-btn", filter);
+		var storeLinks = all(".app-card .store-badges li, .app-card .app-pro");
 
-		var runsOn = function (card, platform) {
+		var runsOn = function (item, platform) {
 			return platform === "all" ||
-				(card.getAttribute("data-platform") || "").split(" ").indexOf(platform) !== -1;
+				(item.getAttribute("data-platform") || "").split(" ").indexOf(platform) !== -1;
 		};
 
 		var countFor = function (platform) {
@@ -87,6 +88,12 @@
 				}
 				for (var c = 0; c < cards.length; c++) {
 					cards[c].hidden = !runsOn(cards[c], platform);
+				}
+				// A card can run on both platforms, so its own store buttons are
+				// filtered too: no Google Play, Galaxy Store or AppGallery badge
+				// left under an iOS-only list.
+				for (var l = 0; l < storeLinks.length; l++) {
+					storeLinks[l].hidden = !runsOn(storeLinks[l], platform);
 				}
 			});
 		}

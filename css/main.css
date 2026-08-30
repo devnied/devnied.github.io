@@ -1221,6 +1221,11 @@ i.icon-store.ios{
 	transition: border-color .15s ease, background .15s ease;
 }
 
+/* Needed on top of the UA rule: display:flex above would otherwise win. */
+.app-pro[hidden] {
+	display: none;
+}
+
 .app-pro:hover {
 	border-color: #d9b96a;
 	background: #fbf2e0;
@@ -1411,14 +1416,9 @@ i.icon-store.ios{
 
 @media only screen and (max-width: 600px) {
 	.app-cards,
-	.app-filter,
-	.app-stores {
+	.app-filter {
 		margin-left: 10px;
 		margin-right: 10px;
-	}
-
-	.app-stores {
-		grid-template-columns: 1fr;
 	}
 
 	.app-card {
@@ -1449,7 +1449,9 @@ i.icon-store.ios{
 .app-stores {
 	list-style: none;
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	/* One per row as soon as a column would be too narrow for the title to sit
+	   on one line, which on a phone means both of them stacked. */
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
 	gap: 12px;
 	margin: 20px 0 0;
 	padding: 0;
@@ -1534,6 +1536,15 @@ i.icon-store.ios{
 
 .app-stores a:hover .app-stores-go {
 	transform: translateX(3px);
+}
+
+/* Kept next to the rule it overrides: the mobile block further up the file is
+   read before .app-stores is defined, so its margins would lose to it. */
+@media only screen and (max-width: 600px) {
+	.app-stores {
+		margin-left: 10px;
+		margin-right: 10px;
+	}
 }
 
 /*****************************************************************************/
