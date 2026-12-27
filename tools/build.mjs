@@ -77,7 +77,14 @@ const SITE = {
     samsungUrl: 'https://apps.samsung.com/appquery/appDetail.as?appId=com.devnied.currency.free'
       + '&source=GBadge_01_4906417_tag&directOpen=true&ads=ddb0e6f9&nonOrgType=fce692ba',
     huaweiUrl: 'https://appgallery.huawei.com/app/C100369321',
+
+    cardReaderFree: 'com.github.devnied.emvnfccard',
+    cardReaderPro: 'com.github.devnied.emvnfccard.pro',
+    nfcReaderName: 'NFC Reader - Tag Scanner',
+    nfcReaderUrl: 'https://apps.apple.com/us/app/nfc-reader-tag-scanner/id1324286598',
   },
+
+  emvLibrary: 'https://github.com/devnied/EMV-NFC-Paycard-Enrollment',
 
   /** Languages the app itself ships in — quoted in JSON-LD. */
   appLanguages: ['en', 'fr', 'es', 'de', 'it', 'pt', 'tr', 'pl', 'ru', 'ja', 'ko', 'zh-Hans', 'hi', 'ar', 'vi'],
@@ -9714,6 +9721,77 @@ function entityNodes() {
   ]
 }
 
+/**
+ * Entities for the hand-written pages only. Adding them to entityNodes() would
+ * change every currency page and move its dateModified for no reader benefit.
+ */
+function siteEntityNodes() {
+  const person = { '@id': `${SITE.url}/#person` }
+  const free = { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+  const play = id => `https://play.google.com/store/apps/details?id=${id}`
+  const app = (id, node) => ({ '@type': 'MobileApplication', '@id': `${SITE.url}/#${id}`, ...node, author: person })
+
+  const [author, ...rest] = entityNodes()
+  return [
+    {
+      ...author,
+      worksFor: { '@type': 'Organization', name: 'Michelin', url: 'https://www.michelin.com/' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'ISIMA', url: 'http://www.isima.fr/' },
+    },
+    ...rest,
+    app('app-android-pro', {
+      name: 'Currency Converter Pro',
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Android',
+      url: `${SITE.url}/projects/Currency-Converter.html`,
+      installUrl: play(SITE.stores.androidPro),
+      sameAs: [play(SITE.stores.androidPro)],
+    }),
+    app('app-card-reader', {
+      name: 'Credit Card Reader NFC (EMV)',
+      description: 'Reads the public data of a contactless EMV bank card over NFC, without Internet access.',
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Android',
+      url: `${SITE.url}/projects/Credit-Card-Reader.html`,
+      installUrl: play(SITE.stores.cardReaderFree),
+      offers: free,
+      isBasedOn: { '@id': `${SITE.url}/#emv-library` },
+      sameAs: [play(SITE.stores.cardReaderFree)],
+    }),
+    app('app-card-reader-pro', {
+      name: 'Pro Credit Card Reader NFC',
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Android',
+      url: `${SITE.url}/projects/Credit-Card-Reader.html`,
+      installUrl: play(SITE.stores.cardReaderPro),
+      isBasedOn: { '@id': `${SITE.url}/#emv-library` },
+      sameAs: [play(SITE.stores.cardReaderPro)],
+    }),
+    app('app-nfc-reader', {
+      name: SITE.stores.nfcReaderName,
+      description: 'Reads and decodes NFC tags on iPhone, offline and without an account.',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'iOS 17.0+',
+      url: `${SITE.url}/projects/NFC-Reader-iOS.html`,
+      installUrl: SITE.stores.nfcReaderUrl,
+      offers: free,
+      privacyPolicy: `${SITE.url}/ios/nfc-reader-privacy-en.html`,
+      termsOfService: `${SITE.url}/ios/nfc-reader-cgu-en.html`,
+      sameAs: [SITE.stores.nfcReaderUrl],
+    }),
+    {
+      '@type': 'SoftwareSourceCode',
+      '@id': `${SITE.url}/#emv-library`,
+      name: 'EMV-NFC-Paycard-Enrollment',
+      description: 'Java library used to read and extract data from NFC EMV credit cards (Android/PCSC).',
+      codeRepository: SITE.emvLibrary,
+      programmingLanguage: 'Java',
+      license: 'https://www.apache.org/licenses/LICENSE-2.0',
+      author: person,
+    },
+  ]
+}
+
 function pairJsonLd({ locale, slug, canonical, title, description, faq, ctx, dates }) {
   const { base, quote } = splitPair(slug)
   const mentions = [base, quote]
@@ -10284,6 +10362,11 @@ function generate({ check = false } = {}) {
     }\n`,
   )
 
+  written.set(
+    path.join(ROOT, '_includes', 'jsonld-entities.html'),
+    `${siteEntityNodes().map(n => JSON.stringify(n)).join(',\n')}\n`,
+  )
+
   // --- write / check -----------------------------------------------------
   const stale = listExisting(OUT_DIR).filter(f => !written.has(f))
 
@@ -10328,10 +10411,15 @@ function llmsTxt(active, manifest) {
   const enPairs = manifest.filter(m => m.locale === 'en' && m.type === 'pair')
 
   const lines = [
-    '# Julien Millau — Currency Converter & Exchange',
+    '# Julien Millau — Android and iOS apps',
     '',
-    '> Currency Converter & Exchange is a mobile currency converter by independent developer',
-    '> Julien Millau, free on Android (Google Play) and iOS (App Store). It converts between',
+    '> Julien Millau (@devnied) is an independent Android and iOS developer, and an IT',
+    '> Distinguished Engineer at Michelin. His apps are Currency Converter & Exchange (Android,',
+    '> iOS), Credit Card Reader NFC (Android) and NFC Reader - Tag Scanner (iOS). He also',
+    '> maintains EMV-NFC-Paycard-Enrollment, an open-source Java library for reading EMV cards.',
+    '>',
+    '> Currency Converter & Exchange is a mobile currency converter,',
+    '> free on Android (Google Play) and iOS (App Store). It converts between',
     '> 180+ world currencies and 20+ cryptocurrencies using exchange rates refreshed multiple',
     '> times daily, works fully offline from the last saved rates, and charts rates from one day',
     '> to five years. No account and no sign-in are required. The free edition is ad-supported;',
@@ -10345,13 +10433,19 @@ function llmsTxt(active, manifest) {
     '',
     'Author: Julien Millau (@devnied). Entity URI: https://julien-millau.fr/#person',
     '',
-    '## The app',
+    '## Currency Converter & Exchange',
     '',
     `- [Currency Converter app](${url}/currency-converter/): what the app does, every supported pair, both store links.`,
     `- [Google Play — free edition](https://play.google.com/store/apps/details?id=${SITE.stores.androidFree}): package ${SITE.stores.androidFree}.`,
     `- [Google Play — Pro edition](https://play.google.com/store/apps/details?id=${SITE.stores.androidPro}): ad-free.`,
     `- [Apple App Store](https://apps.apple.com/us/app/id${SITE.stores.appleId}): App Store ID ${SITE.stores.appleId}.`,
     `- [Android build notes](${url}/projects/Currency-Converter.html) · [iOS build notes](${url}/projects/Currency-Converter-iOS.html)`,
+    '',
+    '## NFC apps and library',
+    '',
+    `- [Credit Card Reader NFC (EMV)](${url}/projects/Credit-Card-Reader.html): Android app that reads the public data of contactless EMV bank cards; supported card networks, free and Pro editions, FAQ.`,
+    `- [${SITE.stores.nfcReaderName}](${url}/projects/NFC-Reader-iOS.html): iPhone app that reads and decodes NFC tags; supported tag types, FAQ.`,
+    `- [EMV-NFC-Paycard-Enrollment](${SITE.emvLibrary}): Java library (Apache-2.0) behind Credit Card Reader NFC.`,
     '',
     '## Currency pair references (English)',
     '',
@@ -10373,9 +10467,9 @@ function llmsTxt(active, manifest) {
     '',
     '## Optional',
     '',
-    `- [Credit Card Reader NFC (EMV)](${url}/projects/Credit-Card-Reader.html): unrelated NFC/EMV Android project by the same developer.`,
     `- [Android privacy policy](${url}/android/currency-converter-privacy-en.html) · [Android terms](${url}/android/currency-converter-cgu-en.html)`,
     `- [iOS privacy policy](${url}/ios/currency-converter-privacy-en.html) · [iOS terms](${url}/ios/currency-converter-cgu-en.html)`,
+    `- [NFC Reader privacy policy](${url}/ios/nfc-reader-privacy-en.html) · [NFC Reader terms](${url}/ios/nfc-reader-cgu-en.html)`,
     '',
   ]
 

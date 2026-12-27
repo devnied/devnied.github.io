@@ -1,0 +1,21 @@
+{%- assign ld_url = page.url | replace: 'index.html', '' | absolute_url -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{% include jsonld-entities.html %},
+{"@type":{{ page.schema | jsonify }},
+"@id":{{ ld_url | append: '#webpage' | jsonify }},
+"url":{{ ld_url | jsonify }},
+"name":{{ page_title | replace: '&amp;', '&' | jsonify }},
+"description":{{ page_desc | replace: '&amp;', '&' | jsonify }},
+"inLanguage":"en",
+{%- if page.date %}
+"datePublished":{{ page.date | date: '%Y-%m-%d' | jsonify }},
+{%- endif %}
+{%- if page.lastmod %}
+"dateModified":{{ page.lastmod | date: '%Y-%m-%d' | jsonify }},
+{%- endif %}
+"isPartOf":{"@id":"{{ site.url }}/#website"},
+"author":{"@id":"{{ site.url }}/#person"},
+"{% if page.schema == 'ProfilePage' %}mainEntity{% else %}about{% endif %}":[{% for id in page.entities %}{"@id":"{{ site.url }}/#{{ id }}"}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+]}
+</script>

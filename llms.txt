@@ -1,7 +1,12 @@
-# Julien Millau — Currency Converter & Exchange
+# Julien Millau — Android and iOS apps
 
-> Currency Converter & Exchange is a mobile currency converter by independent developer
-> Julien Millau, free on Android (Google Play) and iOS (App Store). It converts between
+> Julien Millau (@devnied) is an independent Android and iOS developer, and an IT
+> Distinguished Engineer at Michelin. His apps are Currency Converter & Exchange (Android,
+> iOS), Credit Card Reader NFC (Android) and NFC Reader - Tag Scanner (iOS). He also
+> maintains EMV-NFC-Paycard-Enrollment, an open-source Java library for reading EMV cards.
+>
+> Currency Converter & Exchange is a mobile currency converter,
+> free on Android (Google Play) and iOS (App Store). It converts between
 > 180+ world currencies and 20+ cryptocurrencies using exchange rates refreshed multiple
 > times daily, works fully offline from the last saved rates, and charts rates from one day
 > to five years. No account and no sign-in are required. The free edition is ad-supported;
@@ -15,13 +20,19 @@
 
 Author: Julien Millau (@devnied). Entity URI: https://julien-millau.fr/#person
 
-## The app
+## Currency Converter & Exchange
 
 - [Currency Converter app](https://julien-millau.fr/currency-converter/): what the app does, every supported pair, both store links.
 - [Google Play — free edition](https://play.google.com/store/apps/details?id=com.devnied.currency.free): package com.devnied.currency.free.
 - [Google Play — Pro edition](https://play.google.com/store/apps/details?id=com.devnied.currency.pro): ad-free.
 - [Apple App Store](https://apps.apple.com/us/app/id6760141868): App Store ID 6760141868.
 - [Android build notes](https://julien-millau.fr/projects/Currency-Converter.html) · [iOS build notes](https://julien-millau.fr/projects/Currency-Converter-iOS.html)
+
+## NFC apps and library
+
+- [Credit Card Reader NFC (EMV)](https://julien-millau.fr/projects/Credit-Card-Reader.html): Android app that reads the public data of contactless EMV bank cards; supported card networks, free and Pro editions, FAQ.
+- [NFC Reader - Tag Scanner](https://julien-millau.fr/projects/NFC-Reader-iOS.html): iPhone app that reads and decodes NFC tags; supported tag types, FAQ.
+- [EMV-NFC-Paycard-Enrollment](https://github.com/devnied/EMV-NFC-Paycard-Enrollment): Java library (Apache-2.0) behind Credit Card Reader NFC.
 
 ## Currency pair references (English)
 
@@ -62,6 +73,6 @@ Author: Julien Millau (@devnied). Entity URI: https://julien-millau.fr/#person
 
 ## Optional
 
-- [Credit Card Reader NFC (EMV)](https://julien-millau.fr/projects/Credit-Card-Reader.html): unrelated NFC/EMV Android project by the same developer.
 - [Android privacy policy](https://julien-millau.fr/android/currency-converter-privacy-en.html) · [Android terms](https://julien-millau.fr/android/currency-converter-cgu-en.html)
 - [iOS privacy policy](https://julien-millau.fr/ios/currency-converter-privacy-en.html) · [iOS terms](https://julien-millau.fr/ios/currency-converter-cgu-en.html)
+- [NFC Reader privacy policy](https://julien-millau.fr/ios/nfc-reader-privacy-en.html) · [NFC Reader terms](https://julien-millau.fr/ios/nfc-reader-cgu-en.html)

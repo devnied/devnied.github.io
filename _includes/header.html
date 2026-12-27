@@ -58,6 +58,7 @@
 <meta name="twitter:title" content="{{ page_title }}">
 <meta name="twitter:description" content="{{ page_desc }}">
 {% if page.apple_app %}<meta name="apple-itunes-app" content="{{ page.apple_app }}">{% endif %}
+{% if page.schema %}{% include jsonld.html %}{% endif %}
 <!-- CSS -->
 <link href='https://fonts.googleapis.com/css?family=Roboto:100,900,400,300' rel='stylesheet' type='text/css'>
 {% assign main_css = site.static_files | where: "path", "/css/main.css" | first %}

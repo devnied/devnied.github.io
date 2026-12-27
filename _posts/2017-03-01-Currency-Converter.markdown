@@ -6,6 +6,9 @@ categories: projects
 img: /images/currency-converter/cover.jpg
 tags: Android Currency Converter Apps
 desc: Currency converter Android application with over 180 currencies, widget, updated conversion rates and offline mode.
+lastmod: 2026-12-27
+schema: WebPage
+entities: [app-android, app-android-pro]
 ---
 <img class="icon-app" alt="Currency Converter app icon" src="/images/currency-converter/icon-pro.png"/>
 

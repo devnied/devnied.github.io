@@ -5,11 +5,14 @@ date:   2017-03-01 00:00:00
 categories: projects
 img: /images/credit-card/cover.jpg
 tags: Android Apps EMV NFC
-desc: Credit Card Reader NFC app was made to read public data on an NFC banking card compliant with EMV norm.
+desc: "Credit Card Reader NFC is an Android app that reads the public data of contactless EMV bank cards: Visa, Mastercard, American Express, CB and more. Works offline."
+lastmod: 2026-12-27
+schema: WebPage
+entities: [app-card-reader, app-card-reader-pro, emv-library]
 ---
 <img class="icon-app" alt="Credit Card Reader NFC app icon" src="/images/credit-card/icon-pro.png"/>
 
-Credit Card Reader NFC is an mobile application made to read public data on an NFC banking card compliant with EMV norm.<br/>
+Credit Card Reader NFC is an Android application made to read public data on an NFC banking card compliant with EMV norm.<br/>
 This application is an analysis tool to read contactless NFC EMV credit cards data.
 
 ## Functionalities
@@ -46,6 +49,28 @@ This application is an analysis tool to read contactless NFC EMV credit cards da
 * The Exchange Network ATM Network
 * RuPay (India)
 * ПРО100 (Russia)
+
+## Questions
+
+### Can Credit Card Reader NFC make payments?
+
+No. It is an analysis tool that only reads the public data of a card.
+
+### Does it send card data over the Internet?
+
+No. The app does not have the Android Internet permission. The card number is also masked by default.
+
+### Why are the holder name or the transactions missing?
+
+On some newer EMV cards, the issuer has removed the holder name and the transaction history to protect privacy.
+
+### What does the Pro version add?
+
+It reads and stores multiple cards, reads the card's applications, shows an extended history and exports data. It can also disable launching the app when an NFC card is detected.
+
+### Is the source code available?
+
+The card-reading library is: [EMV-NFC-Paycard-Enrollment](https://github.com/devnied/EMV-NFC-Paycard-Enrollment), written in Java under the Apache 2.0 license.
 
 ## Screens
 

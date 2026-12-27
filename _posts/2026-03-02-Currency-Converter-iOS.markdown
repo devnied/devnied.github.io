@@ -6,10 +6,13 @@ categories: projects
 img: /images/currency-converter/cover.jpg
 tags: iOS Currency Converter Apps
 desc: Currency converter iOS application with over 180 currencies, widget, updated conversion rates and offline mode.
+lastmod: 2026-12-27
+schema: WebPage
+entities: [app-ios]
 ---
 <img class="icon-app" alt="Currency Converter app icon" src="/images/currency-converter/icon.png"/>
 
-Currency Converter is a mobile application used to get world's foreign currencies conversion rates.
+Currency Converter, listed on the App Store as Currency Converter &amp; Rates Pro, is an iOS application used to get world's foreign currencies conversion rates.
 The full product page, with every supported currency pair, lives at [Currency Converter &amp; Exchange](/currency-converter/).
 It provides over 180 currencies with exchange rates and also supports offline mode, so it's an ideal companion for your trip abroad.
 This app is easy to use for conversion of many foreign currencies directly from your widget.

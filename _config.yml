@@ -5,7 +5,7 @@ baseurl: ""
 lang: en
 
 title: Julien MILLAU
-description: "Android and iOS apps by Julien Millau — Currency Converter & Exchange, Credit Card Reader NFC and NFC Tag Reader."
+description: "Android and iOS apps by Julien Millau — Currency Converter & Exchange, Credit Card Reader NFC and NFC Reader - Tag Scanner."
 
 markdown: kramdown
 highlighter: rouge
