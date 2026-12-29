@@ -456,12 +456,200 @@ blockquote {
 .screen{
 	height: 390px;
 	width: auto;
-	margin-right: 8px;
-	display: inline;
+	margin: 0;
+	display: block;
+}
+
+.app-video{
+	clear: both;
+	max-width: 640px;
+	margin: 0 auto 20px;
+}
+
+.app-video-portrait{
+	max-width: 270px;
+}
+
+.app-video-youtube{
+	position: relative;
+	display: block;
+}
+
+.app-video-youtube img{
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 12px;
+}
+
+.app-video-youtube::before{
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 68px;
+	height: 48px;
+	margin: -24px 0 0 -34px;
+	border-radius: 12px;
+	background: #f00;
+}
+
+.app-video-youtube::after{
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	margin: -11px 0 0 -8px;
+	border: solid transparent;
+	border-width: 11px 0 11px 19px;
+	border-left-color: #fff;
+	background: none;
+}
+
+.app-video iframe{
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	border: 0;
+	border-radius: 12px;
+}
+
+.app-video video{
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 12px;
 }
 
 .screen-container{
+	display: flex;
+	gap: 12px;
+	overflow-x: auto;
+	scroll-snap-type: x proximity;
+	padding: 4px 0 12px;
+}
+
+.screen-container > *{
+	flex: none;
+	scroll-snap-align: start;
+}
+
+/* Auto margins rather than justify-content: centred overflow would put the
+   first screenshots out of reach of the scroll. */
+.screen-container > :first-child{
+	margin-left: auto;
+}
+
+.screen-container > :last-child{
+	margin-right: auto;
+}
+
+.screen-carousel{
+	position: relative;
+	clear: both;
+}
+
+.screen-zoom{
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: zoom-in;
+}
+
+.screen-arrow{
+	position: absolute;
+	top: 50%;
+	width: 44px;
+	height: 44px;
+	margin-top: -22px;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(34,34,34,.75);
+	color: #fff;
+	font-size: 26px;
+	line-height: 40px;
 	text-align: center;
+	cursor: pointer;
+	z-index: 1;
+}
+
+.screen-arrow:hover{
+	background: #222;
+}
+
+.screen-arrow[hidden]{
+	display: none;
+}
+
+.screen-prev{
+	left: 6px;
+}
+
+.screen-next{
+	right: 6px;
+}
+
+.screen-dialog{
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	border: 0;
+	background: rgba(0,0,0,.93);
+	color: #fff;
+	text-align: center;
+	overflow: hidden;
+}
+
+.screen-dialog::backdrop{
+	background: none;
+}
+
+.screen-dialog img{
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 56px;
+	left: 0;
+	margin: auto;
+	max-width: 92%;
+	max-height: calc(100% - 84px);
+	width: auto;
+	height: auto;
+	border-radius: 12px;
+}
+
+.screen-dialog p{
+	position: absolute;
+	right: 16px;
+	bottom: 12px;
+	left: 16px;
+	margin: 0;
+	color: #fff;
+}
+
+.screen-dialog .screen-arrow{
+	background: #555;
+}
+
+.screen-dialog .screen-arrow:hover{
+	background: #777;
+}
+
+.screen-close{
+	top: 12px;
+	right: 12px;
+	margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference){
+	.screen-container{
+		scroll-behavior: smooth;
+	}
 }
 
 article h2{
@@ -1072,6 +1260,15 @@ i.icon-store.ios{
 	margin: 0;
 	color: #333;
 	line-height: 1.25;
+}
+
+.app-card-id h2 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.app-card-id h2 a:hover {
+	text-decoration: underline;
 }
 
 .app-card-tags {

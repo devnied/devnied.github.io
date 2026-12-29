@@ -9769,7 +9769,7 @@ function siteEntityNodes() {
     }),
     app('app-nfc-reader', {
       name: SITE.stores.nfcReaderName,
-      description: 'Reads and decodes NFC tags on iPhone, offline and without an account.',
+      description: 'Reads, writes and protects NFC tags on iPhone, without an account.',
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'iOS 17.0+',
       url: `${SITE.url}/projects/NFC-Reader-iOS.html`,
@@ -10444,7 +10444,7 @@ function llmsTxt(active, manifest) {
     '## NFC apps and library',
     '',
     `- [Credit Card Reader NFC (EMV)](${url}/projects/Credit-Card-Reader.html): Android app that reads the public data of contactless EMV bank cards; supported card networks, free and Pro editions, FAQ.`,
-    `- [${SITE.stores.nfcReaderName}](${url}/projects/NFC-Reader-iOS.html): iPhone app that reads and decodes NFC tags; supported tag types, FAQ.`,
+    `- [${SITE.stores.nfcReaderName}](${url}/projects/NFC-Reader-iOS.html): iPhone app that reads, writes, copies and protects NFC tags; supported content and chips, limits, FAQ.`,
     `- [EMV-NFC-Paycard-Enrollment](${SITE.emvLibrary}): Java library (Apache-2.0) behind Credit Card Reader NFC.`,
     '',
     '## Currency pair references (English)',

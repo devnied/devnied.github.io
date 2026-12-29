@@ -31,7 +31,7 @@ Author: Julien Millau (@devnied). Entity URI: https://julien-millau.fr/#person
 ## NFC apps and library
 
 - [Credit Card Reader NFC (EMV)](https://julien-millau.fr/projects/Credit-Card-Reader.html): Android app that reads the public data of contactless EMV bank cards; supported card networks, free and Pro editions, FAQ.
-- [NFC Reader - Tag Scanner](https://julien-millau.fr/projects/NFC-Reader-iOS.html): iPhone app that reads and decodes NFC tags; supported tag types, FAQ.
+- [NFC Reader - Tag Scanner](https://julien-millau.fr/projects/NFC-Reader-iOS.html): iPhone app that reads, writes, copies and protects NFC tags; supported content and chips, limits, FAQ.
 - [EMV-NFC-Paycard-Enrollment](https://github.com/devnied/EMV-NFC-Paycard-Enrollment): Java library (Apache-2.0) behind Credit Card Reader NFC.
 
 ## Currency pair references (English)

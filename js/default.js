@@ -67,6 +67,12 @@
 				(item.getAttribute("data-platform") || "").split(" ").indexOf(platform) !== -1;
 		};
 
+		// Currency Converter has one page per platform.
+		var twoPageLinks = all(".app-card-link[data-ios-href]");
+		for (var t = 0; t < twoPageLinks.length; t++) {
+			twoPageLinks[t].setAttribute("data-default-href", twoPageLinks[t].getAttribute("href"));
+		}
+
 		var countFor = function (platform) {
 			var n = 0;
 			for (var i = 0; i < cards.length; i++) if (runsOn(cards[i], platform)) n++;
@@ -89,6 +95,10 @@
 				for (var c = 0; c < cards.length; c++) {
 					cards[c].hidden = !runsOn(cards[c], platform);
 				}
+				for (var p = 0; p < twoPageLinks.length; p++) {
+					twoPageLinks[p].setAttribute("href", twoPageLinks[p].getAttribute(
+						platform === "ios" ? "data-ios-href" : "data-default-href"));
+				}
 				// A card can run on both platforms, so its own store buttons are
 				// filtered too: no Google Play, Galaxy Store or AppGallery badge
 				// left under an iOS-only list.
@@ -102,6 +112,122 @@
 		// control that cannot filter anything.
 		filter.removeAttribute("hidden");
 	}
+
+	// --- YouTube videos -----------------------------------------------------
+	// The player, and its cookies, only load once the visitor asks for them.
+	all("[data-youtube]").forEach(function (link) {
+		link.addEventListener("click", function (event) {
+			if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+			event.preventDefault();
+			var player = document.createElement("iframe");
+			player.src = "https://www.youtube-nocookie.com/embed/" + link.getAttribute("data-youtube") + "?autoplay=1&rel=0";
+			player.title = link.getAttribute("aria-label");
+			player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+			player.referrerPolicy = "strict-origin-when-cross-origin";
+			link.parentNode.replaceChild(player, link);
+			player.focus();
+		});
+	});
+
+	// --- screenshots: carousel and zoom -------------------------------------
+	function arrowButton(className, label, text) {
+		var button = document.createElement("button");
+		button.type = "button";
+		button.className = "screen-arrow " + className;
+		button.setAttribute("aria-label", label);
+		button.textContent = text;
+		return button;
+	}
+
+	function buildZoom(images) {
+		var dialog = document.createElement("dialog");
+		if (!dialog.showModal) return null;
+		var picture = document.createElement("img");
+		var caption = document.createElement("p");
+		var close = arrowButton("screen-close", "Close", "\u00d7");
+		var prev = arrowButton("screen-prev", "Previous screenshot", "\u2039");
+		var next = arrowButton("screen-next", "Next screenshot", "\u203a");
+		var current = 0;
+		var touchX = null;
+
+		function show(index) {
+			current = (index + images.length) % images.length;
+			picture.src = images[current].currentSrc || images[current].src;
+			picture.alt = images[current].alt;
+			caption.textContent = images[current].alt + " (" + (current + 1) + "/" + images.length + ")";
+		}
+
+		dialog.className = "screen-dialog";
+		dialog.setAttribute("aria-label", "Screenshots");
+		caption.setAttribute("aria-live", "polite");
+		[close, prev, picture, next, caption].forEach(function (node) { dialog.appendChild(node); });
+		document.body.appendChild(dialog);
+
+		prev.addEventListener("click", function () { show(current - 1); });
+		next.addEventListener("click", function () { show(current + 1); });
+		close.addEventListener("click", function () { dialog.close(); });
+		dialog.addEventListener("click", function (event) {
+			if (event.target === dialog) dialog.close();
+		});
+		dialog.addEventListener("keydown", function (event) {
+			if (event.key === "ArrowLeft") show(current - 1);
+			if (event.key === "ArrowRight") show(current + 1);
+		});
+		dialog.addEventListener("touchstart", function (event) {
+			touchX = event.touches.length === 1 ? event.touches[0].clientX : null;
+		}, { passive: true });
+		dialog.addEventListener("touchend", function (event) {
+			if (touchX === null) return;
+			var moved = event.changedTouches[0].clientX - touchX;
+			if (Math.abs(moved) > 50) show(current + (moved < 0 ? 1 : -1));
+			touchX = null;
+		});
+
+		return function (index) {
+			show(index);
+			dialog.showModal();
+		};
+	}
+
+	all(".screen-container").forEach(function (strip) {
+		var images = all("img", strip);
+		var zoom = buildZoom(images);
+		var carousel = document.createElement("div");
+		var prev = arrowButton("screen-prev", "Scroll to previous screenshots", "\u2039");
+		var next = arrowButton("screen-next", "Scroll to next screenshots", "\u203a");
+
+		if (zoom) {
+			all(".screen-container > *").forEach(function (item) {
+				if (item.parentNode !== strip) return;
+				var index = images.indexOf(item.querySelector("img") || item);
+				var button = document.createElement("button");
+				button.type = "button";
+				button.className = "screen-zoom";
+				button.setAttribute("aria-label", "Zoom: " + images[index].alt);
+				strip.replaceChild(button, item);
+				button.appendChild(item);
+				button.addEventListener("click", function () { zoom(index); });
+			});
+		}
+
+		function update() {
+			prev.hidden = strip.scrollLeft < 5;
+			next.hidden = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 5;
+		}
+
+		carousel.className = "screen-carousel";
+		strip.parentNode.insertBefore(carousel, strip);
+		carousel.appendChild(prev);
+		carousel.appendChild(strip);
+		carousel.appendChild(next);
+		prev.addEventListener("click", function () { strip.scrollLeft -= strip.clientWidth * 0.8; });
+		next.addEventListener("click", function () { strip.scrollLeft += strip.clientWidth * 0.8; });
+		strip.addEventListener("scroll", update);
+		window.addEventListener("resize", update);
+		// The strip only has its real width once the lazy images are in.
+		images.forEach(function (image) { image.addEventListener("load", update); });
+		update();
+	});
 
 	// --- tag page -----------------------------------------------------------
 	if (location.pathname.indexOf("/tag/") === 0) {

@@ -6,13 +6,13 @@ categories: projects
 img: /images/currency-converter/cover.jpg
 tags: Android Currency Converter Apps
 desc: Currency converter Android application with over 180 currencies, widget, updated conversion rates and offline mode.
-lastmod: 2026-12-27
+lastmod: 2026-12-29
 schema: WebPage
 entities: [app-android, app-android-pro]
 ---
 <img class="icon-app" alt="Currency Converter app icon" src="/images/currency-converter/icon-pro.png"/>
 
-Currency Converter is an Android application used to get world's foreign currencies conversion rates.
+Currency Converter is an Android application (also available [for iOS](/projects/Currency-Converter-iOS.html)) used to get world's foreign currencies conversion rates.
 The full product page, with every supported currency pair, lives at [Currency Converter &amp; Exchange](/currency-converter/).
 It converts between 180+ currencies with live exchange rates and keeps working offline from the last saved rates,
 so it's an ideal companion for your trip abroad.
@@ -32,6 +32,10 @@ Add your personal favorite currency list.
 ★ Adjustable decimal places and one-tap copy of the result<br/>
 ★ Dark mode<br/>
 ★ No account, no sign-in, no personal data collected<br/>
+
+## Video
+
+{% include app-video.html file="currency-converter-android" youtube="wvuZ7dx46vw" uploaded="2026-12-28T17:22:14-08:00" width="1280" height="720" duration="PT28S" entity="app-android" name="Currency Converter & Exchange for Android" description="A 28-second tour of the Android app: instant conversion, 180+ currencies, charts from 1 day to 5 years and offline mode." %}
 
 ## Screens
 
