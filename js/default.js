@@ -67,12 +67,6 @@
 				(item.getAttribute("data-platform") || "").split(" ").indexOf(platform) !== -1;
 		};
 
-		// Currency Converter has one page per platform.
-		var twoPageLinks = all(".app-card-link[data-ios-href]");
-		for (var t = 0; t < twoPageLinks.length; t++) {
-			twoPageLinks[t].setAttribute("data-default-href", twoPageLinks[t].getAttribute("href"));
-		}
-
 		var countFor = function (platform) {
 			var n = 0;
 			for (var i = 0; i < cards.length; i++) if (runsOn(cards[i], platform)) n++;
@@ -94,10 +88,6 @@
 				}
 				for (var c = 0; c < cards.length; c++) {
 					cards[c].hidden = !runsOn(cards[c], platform);
-				}
-				for (var p = 0; p < twoPageLinks.length; p++) {
-					twoPageLinks[p].setAttribute("href", twoPageLinks[p].getAttribute(
-						platform === "ios" ? "data-ios-href" : "data-default-href"));
 				}
 				// A card can run on both platforms, so its own store buttons are
 				// filtered too: no Google Play, Galaxy Store or AppGallery badge
@@ -198,7 +188,7 @@
 
 		if (zoom) {
 			all(".screen-container > *").forEach(function (item) {
-				if (item.parentNode !== strip) return;
+				if (item.parentNode !== strip || item.querySelector("video")) return;
 				var index = images.indexOf(item.querySelector("img") || item);
 				var button = document.createElement("button");
 				button.type = "button";
@@ -228,6 +218,32 @@
 		images.forEach(function (image) { image.addEventListener("load", update); });
 		update();
 	});
+
+	var devices = all("[data-device]");
+	if (devices.length > 1) {
+		var picker = document.createElement("div");
+		var choices = devices.map(function (strip, index) {
+			var button = document.createElement("button");
+			button.type = "button";
+			button.textContent = strip.getAttribute("data-device");
+			button.addEventListener("click", function () { showDevice(index); });
+			picker.appendChild(button);
+			return button;
+		});
+		var showDevice = function (selected) {
+			devices.forEach(function (strip, index) {
+				strip.parentNode.hidden = index !== selected;
+				if (index !== selected) all("video", strip).forEach(function (video) { video.pause(); });
+				choices[index].setAttribute("aria-pressed", String(index === selected));
+			});
+			window.dispatchEvent(new Event("resize"));
+		};
+		picker.className = "device-picker";
+		picker.setAttribute("role", "group");
+		picker.setAttribute("aria-label", "Device shown in the screenshots");
+		devices[0].parentNode.parentNode.insertBefore(picker, devices[0].parentNode);
+		showDevice(0);
+	}
 
 	// --- tag page -----------------------------------------------------------
 	if (location.pathname.indexOf("/tag/") === 0) {

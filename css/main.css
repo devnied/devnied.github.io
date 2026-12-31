@@ -545,6 +545,40 @@ blockquote {
 	margin-right: auto;
 }
 
+.device-picker{
+	clear: both;
+	display: flex;
+	justify-content: center;
+	margin: 0 0 12px;
+}
+
+.device-picker button{
+	min-height: 44px;
+	padding: 0 16px;
+	border: 1px solid #222;
+	background: #fff;
+	color: #222;
+	font: inherit;
+	cursor: pointer;
+}
+
+.device-picker button:first-child{
+	border-radius: 22px 0 0 22px;
+}
+
+.device-picker button + button{
+	border-left: 0;
+}
+
+.device-picker button:last-child{
+	border-radius: 0 22px 22px 0;
+}
+
+.device-picker button[aria-pressed="true"]{
+	background: #222;
+	color: #fff;
+}
+
 .screen-carousel{
 	position: relative;
 	clear: both;
@@ -644,6 +678,12 @@ blockquote {
 	top: 12px;
 	right: 12px;
 	margin: 0;
+}
+
+@media only screen and (max-width: 600px){
+	.screen-container[data-device="iPhone Duo"] .screen{
+		height: 59vw;
+	}
 }
 
 @media (prefers-reduced-motion: no-preference){
@@ -982,6 +1022,16 @@ and (max-width : 600px) {
 	background: #d26529 url(img/gardient.png) center center no-repeat;
 }
 
+.pricing-table.package-two .title {
+	background: linear-gradient(to bottom, #2f6fb5 0%,#255c9a 100%);
+	line-height: 40px;
+}
+
+.pricing-table.package-two .price {
+	border-top: 1px solid #4a8bd0;
+	background: #3f7fc4 url(img/gardient.png) center center no-repeat;
+}
+
 .pricing-table.package-three .title {
 	background: #659943;
 	background: -moz-linear-gradient(top, #659943 0%, #558938 100%);
@@ -1049,7 +1099,21 @@ ul:last-child {
 }
 
 .app-version {
-	overflow: hidden;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+	gap: 20px;
+}
+
+.app-version .pricing-table.columns {
+	width: auto;
+	margin: 0;
+}
+
+.app-version .price a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 76px;
 }
 
 .app-version img {
@@ -1064,10 +1128,6 @@ ul:last-child {
 
 .app-version ul li{
 	line-height: 25px;
-}
-
-.app-version .columns:last-child {
-	margin-right: 0;
 }
 
 ul.list-app {

@@ -1,14 +1,14 @@
-<div class="app-video{% if include.portrait %} app-video-portrait{% endif %}">
+<div class="{% if include.carousel %}screen-video{% else %}app-video{% if include.portrait %} app-video-portrait{% endif %}{% endif %}">
 {%- if include.youtube %}
     <a class="app-video-youtube no-icon" href="https://www.youtube.com/watch?v={{ include.youtube }}" data-youtube="{{ include.youtube }}" target="_blank" rel="noopener" aria-label="Play video: {{ include.name | escape }}">
         <img src="/videos/{{ include.file }}.jpg" width="{{ include.width }}" height="{{ include.height }}" alt="" loading="lazy"/>
     </a>
 {%- else %}
-    <video controls playsinline preload="none" poster="/videos/{{ include.file }}.jpg" width="{{ include.width }}" height="{{ include.height }}" aria-label="{{ include.name | escape }}">
+    <video{% if include.carousel %} class="screen"{% endif %} controls playsinline preload="none" poster="/videos/{{ include.file }}.jpg" width="{{ include.width }}" height="{{ include.height }}" aria-label="{{ include.name | escape }}">
         <source src="/videos/{{ include.file }}.mp4" type="video/mp4">
     </video>
 {%- endif %}
-</div>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"VideoObject","name":{{ include.name | jsonify }},"description":{{ include.description | jsonify }},"thumbnailUrl":"{{ site.url }}/videos/{{ include.file }}.jpg",{% if include.youtube %}"embedUrl":"https://www.youtube.com/embed/{{ include.youtube }}"{% else %}"contentUrl":"{{ site.url }}/videos/{{ include.file }}.mp4"{% endif %},"uploadDate":"{{ include.uploaded | default: '2026-12-29T00:00:00+00:00' }}","duration":"{{ include.duration }}","about":{"@id":"{{ site.url }}/#{{ include.entity }}"}}
 </script>
+</div>

@@ -26,12 +26,12 @@ Author: Julien Millau (@devnied). Entity URI: https://julien-millau.fr/#person
 - [Google Play — free edition](https://play.google.com/store/apps/details?id=com.devnied.currency.free): package com.devnied.currency.free.
 - [Google Play — Pro edition](https://play.google.com/store/apps/details?id=com.devnied.currency.pro): ad-free.
 - [Apple App Store](https://apps.apple.com/us/app/id6760141868): App Store ID 6760141868.
-- [Android build notes](https://julien-millau.fr/projects/Currency-Converter.html) · [iOS build notes](https://julien-millau.fr/projects/Currency-Converter-iOS.html)
+- [Android and iOS build notes](https://julien-millau.fr/projects/Currency-Converter.html): features per platform, iPhone Duo support, videos and screenshots.
 
 ## NFC apps and library
 
 - [Credit Card Reader NFC (EMV)](https://julien-millau.fr/projects/Credit-Card-Reader.html): Android app that reads the public data of contactless EMV bank cards; supported card networks, free and Pro editions, FAQ.
-- [NFC Reader - Tag Scanner](https://julien-millau.fr/projects/NFC-Reader-iOS.html): iPhone app that reads, writes, copies and protects NFC tags; supported content and chips, limits, FAQ.
+- [NFC Reader - Tag Scanner](https://julien-millau.fr/projects/NFC-Reader-iOS.html): iPhone app that reads, writes, copies and protects NFC tags, with iPhone Duo support; supported content and chips, limits, FAQ.
 - [EMV-NFC-Paycard-Enrollment](https://github.com/devnied/EMV-NFC-Paycard-Enrollment): Java library (Apache-2.0) behind Credit Card Reader NFC.
 
 ## Currency pair references (English)
